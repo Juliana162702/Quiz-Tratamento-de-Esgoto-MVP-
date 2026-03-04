@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz – Tratamento de Esgoto (MVP)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+
+      <!-- TELA INICIAL -->
+      <section class="screen show" id="startScreen">
+        <h1>Quiz – CONCEITOS FÍSICO-QUÍMICOS BÁSICOS</h1>
+        <p class="small">É rapidinho. Marca as respostas e no final envia o resultado 🙂</p>
+
+        <label for="nome">Seu nome</label>
+        <input id="nome" placeholder="Ex: João" autocomplete="name" />
+
+        <label for="turno">Sua função</label>
+        <select id="turno">
+          <option value="">Escolhe…</option>
+          <option>Operador de ETE</option>
+          <option>Ajudante de Saneamento</option>
+        </select>
+
+        <div class="actions">
+          <button class="btn primary" id="startBtn">Começar</button>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="screen" id="quizScreen">
+        <div class="row">
+          <div class="chip" id="counter">Pergunta 1/15</div>
+          <div class="progress" aria-label="Progresso do quiz">
+            <div class="bar" id="bar"></div>
+          </div>
+          <div class="chip" id="topic">Tema</div>
+        </div>
+
+        <div class="q" id="question">…</div>
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite">
+          <strong id="fbTitle"></strong>
+          <div class="small" id="fbText"></div>
+        </div>
+
+        <!-- Botões de navegação centralizados -->
+        <div class="nav-actions">
+          <button class="btn nav-btn" id="prevBtn" disabled>← Anterior</button>
+          <button class="btn primary nav-btn" id="nextBtn" disabled>Próxima →</button>
+        </div>
+      </section>
+
+      <!-- RESULTADO -->
+      <section class="screen" id="resultScreen">
+        <div class="center">
+          <h1>Pronto ✅</h1>
+          <p class="small">Agora clica em <b>Enviar resultado</b>.</p>
+
+          <div class="score" id="score">0/15</div>
+          <p class="small" id="msg"></p>
+
+          <!-- Botão Enviar (sempre visível) -->
+          <div class="actions centerActions">
+            <button class="btn blue" id="sendBtn">Enviar resultado</button>
+          </div>
+
+          <!-- Botão Recomeçar (invisível inicialmente) -->
+          <div class="actions centerActions" id="restartContainer" style="display: none;">
+            <button class="btn" id="restartFromResultBtn">🔄 Recomeçar quiz</button>
+          </div>
+
+          <p class="small hint" id="hintText">
+            Dica: se não abrir, chama alguém pra ajudar.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
